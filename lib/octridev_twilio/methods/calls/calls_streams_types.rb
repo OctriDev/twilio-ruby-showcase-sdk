@@ -224,8 +224,7 @@ module OctridevTwilio
             ::OctridevTwilio::Methods::CallsStreams::CreateCallsStreamsStatusCallbackMethod.from_value(value)
           end
         }.merge(
-          {
-          }
+          {}
         ).freeze
         NULLABLE_FIELDS = [].freeze
 

@@ -6,6 +6,7 @@
 module OctridevTwilio
   class ApiV2010AccountConnectApp
     include ::Enumerable
+
     FIELDS = {
       account_sid: 'account_sid',
       authorize_redirect_url: 'authorize_redirect_url',
@@ -89,7 +90,7 @@ module OctridevTwilio
   module ApiV2010AccountConnectAppDeauthorizeCallbackMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end
@@ -98,7 +99,7 @@ module OctridevTwilio
   module ConnectAppEnumPermission
     GET_ALL = 'get-all'
     POST_ALL = 'post-all'
-    VALUES = ['get-all', 'post-all'].freeze
+    VALUES = %w[get-all post-all].freeze
     def self.from_value(value)
       value
     end

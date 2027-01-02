@@ -62,7 +62,7 @@ module OctridevTwilio
   module MessageFeedbackEnumOutcome
     CONFIRMED = 'confirmed'
     UNCONFIRMED = 'unconfirmed'
-    VALUES = ['confirmed', 'unconfirmed'].freeze
+    VALUES = %w[confirmed unconfirmed].freeze
     def self.from_value(value)
       value
     end

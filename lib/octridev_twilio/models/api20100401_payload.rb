@@ -19,8 +19,7 @@ module OctridevTwilio
       subresource_uris: 'subresource_uris'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[
       sid add_on_result_sid account_sid label add_on_sid add_on_configuration_sid content_type
       date_created date_updated reference_sid subresource_uris

@@ -89,7 +89,7 @@ module OctridevTwilio
     IN_PROGRESS = 'in-progress'
     COMPLETED = 'completed'
     FAILED = 'failed'
-    VALUES = ['in-progress', 'completed', 'failed'].freeze
+    VALUES = %w[in-progress completed failed].freeze
     def self.from_value(value)
       value
     end

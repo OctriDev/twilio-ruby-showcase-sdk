@@ -13,8 +13,7 @@ module OctridevTwilio
       subresource_uris: 'subresource_uris'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[country_code country uri beta subresource_uris].freeze
 
     # @return [String] The ISO-3166-1 country code of the country.

@@ -167,8 +167,8 @@ module OctridevTwilio
     FAILED = 'failed'
     NO_ANSWER = 'no-answer'
     CANCELED = 'canceled'
-    VALUES = [
-      'queued', 'ringing', 'in-progress', 'completed', 'busy', 'failed', 'no-answer', 'canceled'
+    VALUES = %w[
+      queued ringing in-progress completed busy failed no-answer canceled
     ].freeze
     def self.from_value(value)
       value
@@ -178,7 +178,7 @@ module OctridevTwilio
   module CallEnumUpdateStatus
     CANCELED = 'canceled'
     COMPLETED = 'completed'
-    VALUES = ['canceled', 'completed'].freeze
+    VALUES = %w[canceled completed].freeze
     def self.from_value(value)
       value
     end

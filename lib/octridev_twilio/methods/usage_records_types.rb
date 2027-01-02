@@ -8,6 +8,7 @@ module OctridevTwilio
     module UsageRecords
       class ListUsageRecordsResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -27,8 +28,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :usage_records
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :usage_records
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -55,6 +63,7 @@ module OctridevTwilio
 
       class ListUsageRecordsAllTimeResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -74,8 +83,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :usage_records
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :usage_records
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -102,6 +118,7 @@ module OctridevTwilio
 
       class ListUsageRecordsDailyResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -121,8 +138,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :usage_records
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :usage_records
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -149,6 +173,7 @@ module OctridevTwilio
 
       class ListUsageRecordsLastMonthResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -168,8 +193,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :usage_records
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :usage_records
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -196,6 +228,7 @@ module OctridevTwilio
 
       class ListUsageRecordsMonthlyResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -215,8 +248,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :usage_records
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :usage_records
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -243,6 +283,7 @@ module OctridevTwilio
 
       class ListUsageRecordsThisMonthResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -262,8 +303,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :usage_records
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :usage_records
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -290,6 +338,7 @@ module OctridevTwilio
 
       class ListUsageRecordsTodayResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -309,8 +358,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :usage_records
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :usage_records
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -337,6 +393,7 @@ module OctridevTwilio
 
       class ListUsageRecordsYearlyResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -356,8 +413,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :usage_records
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :usage_records
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -384,6 +448,7 @@ module OctridevTwilio
 
       class ListUsageRecordsYesterdayResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -403,8 +468,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :usage_records
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :usage_records
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)

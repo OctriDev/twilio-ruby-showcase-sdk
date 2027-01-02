@@ -108,7 +108,7 @@ module OctridevTwilio
   module ApiV2010AccountUsageUsageTriggerCallbackMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end
@@ -119,7 +119,7 @@ module OctridevTwilio
     MONTHLY = 'monthly'
     YEARLY = 'yearly'
     ALLTIME = 'alltime'
-    VALUES = ['daily', 'monthly', 'yearly', 'alltime'].freeze
+    VALUES = %w[daily monthly yearly alltime].freeze
     def self.from_value(value)
       value
     end
@@ -129,7 +129,7 @@ module OctridevTwilio
     COUNT = 'count'
     USAGE = 'usage'
     PRICE = 'price'
-    VALUES = ['count', 'usage', 'price'].freeze
+    VALUES = %w[count usage price].freeze
     def self.from_value(value)
       value
     end

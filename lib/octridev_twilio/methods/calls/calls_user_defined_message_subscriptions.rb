@@ -53,7 +53,7 @@ module OctridevTwilio
       module CreateCallUserDefinedMessageSubscriptionMethod
         GET = 'GET'
         POST = 'POST'
-        VALUES = ['GET', 'POST'].freeze
+        VALUES = %w[GET POST].freeze
         def self.from_value(value)
           value
         end

@@ -13,8 +13,7 @@ module OctridevTwilio
       secret: 'secret'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[sid friendly_name date_created date_updated secret].freeze
 
     # @return [String] The unique string that that we created to identify the

@@ -98,10 +98,10 @@ module OctridevTwilio
     PARTICIPANT_WITH_END_CONFERENCE_ON_EXIT_KICKED = 'participant-with-end-conference-on-exit-kicked'
     LAST_PARTICIPANT_KICKED = 'last-participant-kicked'
     LAST_PARTICIPANT_LEFT = 'last-participant-left'
-    VALUES = [
-      'conference-ended-via-api', 'participant-with-end-conference-on-exit-left',
-      'participant-with-end-conference-on-exit-kicked', 'last-participant-kicked',
-      'last-participant-left'
+    VALUES = %w[
+      conference-ended-via-api participant-with-end-conference-on-exit-left
+      participant-with-end-conference-on-exit-kicked last-participant-kicked
+      last-participant-left
     ].freeze
     def self.from_value(value)
       value
@@ -112,7 +112,7 @@ module OctridevTwilio
     INIT = 'init'
     IN_PROGRESS = 'in-progress'
     COMPLETED = 'completed'
-    VALUES = ['init', 'in-progress', 'completed'].freeze
+    VALUES = %w[init in-progress completed].freeze
     def self.from_value(value)
       value
     end

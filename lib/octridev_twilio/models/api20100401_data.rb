@@ -9,8 +9,7 @@ module OctridevTwilio
       redirect_to: 'redirect_to'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[redirect_to].freeze
 
     # @return [String] The URL to redirect to to get the data returned by the

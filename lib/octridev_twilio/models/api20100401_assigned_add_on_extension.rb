@@ -17,8 +17,7 @@ module OctridevTwilio
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[
       sid account_sid resource_sid assigned_add_on_sid friendly_name product_name unique_name uri
       enabled

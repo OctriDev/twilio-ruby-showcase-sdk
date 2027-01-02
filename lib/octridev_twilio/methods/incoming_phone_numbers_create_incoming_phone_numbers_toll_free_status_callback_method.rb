@@ -9,7 +9,7 @@ module OctridevTwilio
       module CreateIncomingPhoneNumbersTollFreeStatusCallbackMethod
         GET = 'GET'
         POST = 'POST'
-        VALUES = ['GET', 'POST'].freeze
+        VALUES = %w[GET POST].freeze
         def self.from_value(value)
           value
         end
@@ -18,7 +18,7 @@ module OctridevTwilio
       module CreateIncomingPhoneNumbersVoiceMethod
         GET = 'GET'
         POST = 'POST'
-        VALUES = ['GET', 'POST'].freeze
+        VALUES = %w[GET POST].freeze
         def self.from_value(value)
           value
         end
@@ -27,7 +27,7 @@ module OctridevTwilio
       module CreateIncomingPhoneNumbersMobileVoiceMethod
         GET = 'GET'
         POST = 'POST'
-        VALUES = ['GET', 'POST'].freeze
+        VALUES = %w[GET POST].freeze
         def self.from_value(value)
           value
         end
@@ -36,7 +36,7 @@ module OctridevTwilio
       module CreateIncomingPhoneNumbersMobileStatusCallbackMethod
         GET = 'GET'
         POST = 'POST'
-        VALUES = ['GET', 'POST'].freeze
+        VALUES = %w[GET POST].freeze
         def self.from_value(value)
           value
         end
@@ -45,7 +45,7 @@ module OctridevTwilio
       module CreateIncomingPhoneNumbersTollFreeSmsFallbackMethod
         GET = 'GET'
         POST = 'POST'
-        VALUES = ['GET', 'POST'].freeze
+        VALUES = %w[GET POST].freeze
         def self.from_value(value)
           value
         end
@@ -54,7 +54,7 @@ module OctridevTwilio
       module UpdateIncomingPhoneNumbersVoiceFallbackMethod
         GET = 'GET'
         POST = 'POST'
-        VALUES = ['GET', 'POST'].freeze
+        VALUES = %w[GET POST].freeze
         def self.from_value(value)
           value
         end
@@ -63,7 +63,7 @@ module OctridevTwilio
       module CreateIncomingPhoneNumbersTollFreeSmsMethod
         GET = 'GET'
         POST = 'POST'
-        VALUES = ['GET', 'POST'].freeze
+        VALUES = %w[GET POST].freeze
         def self.from_value(value)
           value
         end
@@ -72,7 +72,7 @@ module OctridevTwilio
       module CreateIncomingPhoneNumbersSmsMethod
         GET = 'GET'
         POST = 'POST'
-        VALUES = ['GET', 'POST'].freeze
+        VALUES = %w[GET POST].freeze
         def self.from_value(value)
           value
         end
@@ -81,7 +81,7 @@ module OctridevTwilio
       module CreateIncomingPhoneNumbersMobileSmsMethod
         GET = 'GET'
         POST = 'POST'
-        VALUES = ['GET', 'POST'].freeze
+        VALUES = %w[GET POST].freeze
         def self.from_value(value)
           value
         end

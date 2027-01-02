@@ -12,8 +12,7 @@ module OctridevTwilio
       date_updated: 'date_updated'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[sid friendly_name date_created date_updated].freeze
 
     attr_reader :sid, :friendly_name, :date_created, :date_updated

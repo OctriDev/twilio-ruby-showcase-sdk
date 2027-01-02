@@ -6,6 +6,7 @@
 module OctridevTwilio
   class ApiV2010AccountAuthorizedConnectApp
     include ::Enumerable
+
     FIELDS = {
       account_sid: 'account_sid',
       connect_app_company_name: 'connect_app_company_name',
@@ -72,7 +73,7 @@ module OctridevTwilio
   module AuthorizedConnectAppEnumPermission
     GET_ALL = 'get-all'
     POST_ALL = 'post-all'
-    VALUES = ['get-all', 'post-all'].freeze
+    VALUES = %w[get-all post-all].freeze
     def self.from_value(value)
       value
     end

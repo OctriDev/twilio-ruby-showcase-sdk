@@ -12,8 +12,7 @@ module OctridevTwilio
       date_updated: 'date_updated'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[sid friendly_name date_created date_updated].freeze
 
     # @return [String] The unique string that that we created to identify the Key

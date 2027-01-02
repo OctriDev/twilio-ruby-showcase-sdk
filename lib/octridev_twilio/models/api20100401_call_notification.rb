@@ -101,7 +101,7 @@ module OctridevTwilio
   module ApiV2010AccountCallCallNotificationRequestMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end
@@ -216,7 +216,7 @@ module OctridevTwilio
   module ApiV2010AccountCallCallNotificationInstanceRequestMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end

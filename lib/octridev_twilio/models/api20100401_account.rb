@@ -8,7 +8,7 @@ module OctridevTwilio
     ACTIVE = 'active'
     SUSPENDED = 'suspended'
     CLOSED = 'closed'
-    VALUES = ['active', 'suspended', 'closed'].freeze
+    VALUES = %w[active suspended closed].freeze
     def self.from_value(value)
       value
     end
@@ -17,7 +17,7 @@ module OctridevTwilio
   module AccountEnumType
     TRIAL = 'Trial'
     FULL = 'Full'
-    VALUES = ['Trial', 'Full'].freeze
+    VALUES = %w[Trial Full].freeze
     def self.from_value(value)
       value
     end
@@ -105,8 +105,7 @@ module OctridevTwilio
       status: 'status'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Twilio-specific error code

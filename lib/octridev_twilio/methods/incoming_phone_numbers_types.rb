@@ -162,6 +162,7 @@ module OctridevTwilio
 
       class ListIncomingPhoneNumbersResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -181,8 +182,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :incoming_phone_numbers
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :incoming_phone_numbers
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -370,6 +378,7 @@ module OctridevTwilio
 
       class ListIncomingPhoneNumbersLocalResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -391,8 +400,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :incoming_phone_numbers
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :incoming_phone_numbers
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)

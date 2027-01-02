@@ -696,9 +696,7 @@ module OctridevTwilio
             timeout: timeout
           )
         rescue SdkTimeoutError, SdkNetworkError => e
-          if attempt >= retry_config.max_attempts || !repeatable
-            raise log_error(config, method, path, operation_id, e)
-          end
+          raise log_error(config, method, path, operation_id, e) if attempt >= retry_config.max_attempts || !repeatable
 
           sleep(backoff(retry_config, attempt))
           next
@@ -1294,6 +1292,7 @@ module OctridevTwilio
     def self.serialize_headers(values, cookies: [])
       headers = values.each_with_object({}) do |(key, value), result|
         next if value.nil?
+
         result[key.to_s] = value.to_s
       end
       pairs = cookies.flatten
@@ -1410,7 +1409,7 @@ module OctridevTwilio
 
     # Resolves all configured auth into [headers, query_params]. OAuth2 fetch
     # happens here, before the retry loop starts.
-    def self.resolve_auth(config, operation_id, call_headers)
+    def self.resolve_auth(config, _operation_id, call_headers)
       headers = {}
       query = {}
       auth = auth_for(config, call_headers)
@@ -1543,6 +1542,7 @@ module OctridevTwilio
     # a key sent to an operation that declares the server deduplicates on it.
     def self.may_repeat_request?(method, operation_id, idempotency_key)
       return true if IDEMPOTENT_METHODS.include?(method)
+
       !idempotency_key.nil? && IDEMPOTENCY_KEY_OPERATIONS.include?(operation_id)
     end
 
@@ -1788,7 +1788,7 @@ module OctridevTwilio
       [http, req]
     end
 
-    def self.consume_stream_response(response, stream_format, chunk_domain, errors, declares_error, &block)
+    def self.consume_stream_response(response, stream_format, chunk_domain, _errors, declares_error, &block)
       refuse_json_answer(response) if stream_format == :sse
 
       if stream_format == :chunked

@@ -224,8 +224,7 @@ module OctridevTwilio
             ::OctridevTwilio::Methods::CallsSiprec::CreateCallsSiprecStatusCallbackMethod.from_value(value)
           end
         }.merge(
-          {
-          }
+          {}
         ).freeze
         NULLABLE_FIELDS = [].freeze
 

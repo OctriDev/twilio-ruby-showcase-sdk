@@ -11,8 +11,7 @@ module OctridevTwilio
           friendly_name: 'FriendlyName'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] A human readable description of the account to create,
@@ -39,6 +38,7 @@ module OctridevTwilio
 
       class ListAccountsResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -58,8 +58,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :accounts
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :accounts
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -220,18 +227,19 @@ module OctridevTwilio
         ::Enumerator.new do |y|
           address = '/2010-04-01/Accounts.json'
           page = list_accounts(
-              config: config,
-              friendly_name: friendly_name,
-              status: status,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            friendly_name: friendly_name,
+            status: status,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             (SdkClient.page_value(page, :accounts) || []).each { |item| y << item }
             next_url = SdkClient.page_value(page, :next_page_uri)
             break if next_url.nil?
+
             address = SdkClient.resolve_link(address, next_url, 'list_accounts', config: config)
             page = SdkClient.request(
               'GET',
@@ -257,20 +265,21 @@ module OctridevTwilio
         ::Enumerator.new do |y|
           address = '/2010-04-01/Accounts.json'
           page = list_accounts(
-              config: config,
-              friendly_name: friendly_name,
-              status: status,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            friendly_name: friendly_name,
+            status: status,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             items = SdkClient.page_value(page, :accounts) || []
             next_url = SdkClient.page_value(page, :next_page_uri)
             has_more = !next_url.nil?
             y << ListAccountsPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             address = SdkClient.resolve_link(address, next_url, 'list_accounts', config: config)
             page = SdkClient.request(
               'GET',

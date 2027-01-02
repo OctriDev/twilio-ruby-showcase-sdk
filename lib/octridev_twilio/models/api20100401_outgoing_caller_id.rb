@@ -15,8 +15,7 @@ module OctridevTwilio
       uri: 'uri'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[
       sid date_created date_updated friendly_name account_sid phone_number uri
     ].freeze

@@ -110,21 +110,22 @@ module OctridevTwilio
             '/IncomingPhoneNumbers/Local.json'
           ].join
           page = list_incoming_phone_numbers_local(
-              config: config,
-              account_sid: account_sid,
-              beta: beta,
-              friendly_name: friendly_name,
-              phone_number: phone_number,
-              origin: origin,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            beta: beta,
+            friendly_name: friendly_name,
+            phone_number: phone_number,
+            origin: origin,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             (SdkClient.page_value(page, :incoming_phone_numbers) || []).each { |item| y << item }
             next_url = SdkClient.page_value(page, :next_page_uri)
             break if next_url.nil?
+
             address = SdkClient.resolve_link(address, next_url, 'list_incoming_phone_numbers_local', config: config)
             page = SdkClient.request(
               'GET',
@@ -157,23 +158,24 @@ module OctridevTwilio
             '/IncomingPhoneNumbers/Local.json'
           ].join
           page = list_incoming_phone_numbers_local(
-              config: config,
-              account_sid: account_sid,
-              beta: beta,
-              friendly_name: friendly_name,
-              phone_number: phone_number,
-              origin: origin,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            beta: beta,
+            friendly_name: friendly_name,
+            phone_number: phone_number,
+            origin: origin,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             items = SdkClient.page_value(page, :incoming_phone_numbers) || []
             next_url = SdkClient.page_value(page, :next_page_uri)
             has_more = !next_url.nil?
             y << ListIncomingPhoneNumbersLocalPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             address = SdkClient.resolve_link(address, next_url, 'list_incoming_phone_numbers_local', config: config)
             page = SdkClient.request(
               'GET',

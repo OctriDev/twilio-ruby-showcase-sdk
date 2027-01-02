@@ -15,8 +15,7 @@ module OctridevTwilio
       fax: 'fax'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :mms, :sms, :voice, :fax

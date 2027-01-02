@@ -12,8 +12,7 @@ module OctridevTwilio
       date_created: 'date_created'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[account_sid call_sid sid date_created].freeze
 
     # @return [String] The SID of the Account that created User Defined Message.

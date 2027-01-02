@@ -52,6 +52,7 @@ module OctridevTwilio
 
       class ListConferencesResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -71,8 +72,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :conferences
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :conferences
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -100,7 +108,7 @@ module OctridevTwilio
       module UpdateConferencesAnnounceMethod
         GET = 'GET'
         POST = 'POST'
-        VALUES = ['GET', 'POST'].freeze
+        VALUES = %w[GET POST].freeze
         def self.from_value(value)
           value
         end
@@ -405,25 +413,26 @@ module OctridevTwilio
             '/Conferences.json'
           ].join
           page = list_conferences(
-              config: config,
-              account_sid: account_sid,
-              date_created: date_created,
-              date_created2: date_created2,
-              date_created3: date_created3,
-              date_updated: date_updated,
-              date_updated2: date_updated2,
-              date_updated3: date_updated3,
-              friendly_name: friendly_name,
-              status: status,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            date_created: date_created,
+            date_created2: date_created2,
+            date_created3: date_created3,
+            date_updated: date_updated,
+            date_updated2: date_updated2,
+            date_updated3: date_updated3,
+            friendly_name: friendly_name,
+            status: status,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             (SdkClient.page_value(page, :conferences) || []).each { |item| y << item }
             next_url = SdkClient.page_value(page, :next_page_uri)
             break if next_url.nil?
+
             address = SdkClient.resolve_link(address, next_url, 'list_conferences', config: config)
             page = SdkClient.request(
               'GET',
@@ -460,27 +469,28 @@ module OctridevTwilio
             '/Conferences.json'
           ].join
           page = list_conferences(
-              config: config,
-              account_sid: account_sid,
-              date_created: date_created,
-              date_created2: date_created2,
-              date_created3: date_created3,
-              date_updated: date_updated,
-              date_updated2: date_updated2,
-              date_updated3: date_updated3,
-              friendly_name: friendly_name,
-              status: status,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            date_created: date_created,
+            date_created2: date_created2,
+            date_created3: date_created3,
+            date_updated: date_updated,
+            date_updated2: date_updated2,
+            date_updated3: date_updated3,
+            friendly_name: friendly_name,
+            status: status,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             items = SdkClient.page_value(page, :conferences) || []
             next_url = SdkClient.page_value(page, :next_page_uri)
             has_more = !next_url.nil?
             y << ListConferencesPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             address = SdkClient.resolve_link(address, next_url, 'list_conferences', config: config)
             page = SdkClient.request(
               'GET',

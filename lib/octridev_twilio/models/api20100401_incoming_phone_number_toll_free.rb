@@ -15,8 +15,7 @@ module OctridevTwilio
       fax: 'fax'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :mms, :sms, :voice, :fax
@@ -250,7 +249,7 @@ module OctridevTwilio
   module ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFreeSmsFallbackMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end
@@ -259,7 +258,7 @@ module OctridevTwilio
   module ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFreeSmsMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end
@@ -268,7 +267,7 @@ module OctridevTwilio
   module ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFreeStatusCallbackMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end
@@ -277,7 +276,7 @@ module OctridevTwilio
   module ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFreeVoiceFallbackMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end
@@ -286,7 +285,7 @@ module OctridevTwilio
   module ApiV2010AccountIncomingPhoneNumberIncomingPhoneNumberTollFreeVoiceMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end
@@ -297,7 +296,7 @@ module OctridevTwilio
     ANY = 'any'
     LOCAL = 'local'
     FOREIGN = 'foreign'
-    VALUES = ['none', 'any', 'local', 'foreign'].freeze
+    VALUES = %w[none any local foreign].freeze
     def self.from_value(value)
       value
     end
@@ -310,9 +309,9 @@ module OctridevTwilio
     REGISTRATION_FAILURE = 'registration-failure'
     PENDING_UNREGISTRATION = 'pending-unregistration'
     UNREGISTRATION_FAILURE = 'unregistration-failure'
-    VALUES = [
-      'registered', 'unregistered', 'pending-registration', 'registration-failure',
-      'pending-unregistration', 'unregistration-failure'
+    VALUES = %w[
+      registered unregistered pending-registration registration-failure
+      pending-unregistration unregistration-failure
     ].freeze
     def self.from_value(value)
       value
@@ -322,7 +321,7 @@ module OctridevTwilio
   module IncomingPhoneNumberTollFreeEnumEmergencyStatus
     ACTIVE = 'Active'
     INACTIVE = 'Inactive'
-    VALUES = ['Active', 'Inactive'].freeze
+    VALUES = %w[Active Inactive].freeze
     def self.from_value(value)
       value
     end
@@ -331,7 +330,7 @@ module OctridevTwilio
   module IncomingPhoneNumberTollFreeEnumVoiceReceiveMode
     VOICE = 'voice'
     FAX = 'fax'
-    VALUES = ['voice', 'fax'].freeze
+    VALUES = %w[voice fax].freeze
     def self.from_value(value)
       value
     end

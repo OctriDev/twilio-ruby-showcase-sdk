@@ -11,8 +11,7 @@ module OctridevTwilio
           friendly_name: 'FriendlyName'
         }.freeze
         REQUIRED_FIELDS = [].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] A descriptive string that you create to describe the
@@ -39,6 +38,7 @@ module OctridevTwilio
 
       class ListOutgoingCallerIdsResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -58,8 +58,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :outgoing_caller_ids
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :outgoing_caller_ids
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -303,19 +310,20 @@ module OctridevTwilio
             '/OutgoingCallerIds.json'
           ].join
           page = list_outgoing_caller_ids(
-              config: config,
-              account_sid: account_sid,
-              phone_number: phone_number,
-              friendly_name: friendly_name,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            phone_number: phone_number,
+            friendly_name: friendly_name,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             (SdkClient.page_value(page, :outgoing_caller_ids) || []).each { |item| y << item }
             next_url = SdkClient.page_value(page, :next_page_uri)
             break if next_url.nil?
+
             address = SdkClient.resolve_link(address, next_url, 'list_outgoing_caller_ids', config: config)
             page = SdkClient.request(
               'GET',
@@ -346,21 +354,22 @@ module OctridevTwilio
             '/OutgoingCallerIds.json'
           ].join
           page = list_outgoing_caller_ids(
-              config: config,
-              account_sid: account_sid,
-              phone_number: phone_number,
-              friendly_name: friendly_name,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            phone_number: phone_number,
+            friendly_name: friendly_name,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             items = SdkClient.page_value(page, :outgoing_caller_ids) || []
             next_url = SdkClient.page_value(page, :next_page_uri)
             has_more = !next_url.nil?
             y << ListOutgoingCallerIdsPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             address = SdkClient.resolve_link(address, next_url, 'list_outgoing_caller_ids', config: config)
             page = SdkClient.request(
               'GET',

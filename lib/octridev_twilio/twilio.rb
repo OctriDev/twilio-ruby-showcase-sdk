@@ -1864,8 +1864,15 @@ module OctridevTwilio
   class CallsNamespace
     include SdkRawResponses
 
-    attr_reader :events, :notifications, :recordings, :payments, :transcriptions, :siprec, :streams,
-                :user_defined_messages, :user_defined_message_subscriptions
+    attr_reader :events,
+                :notifications,
+                :recordings,
+                :payments,
+                :transcriptions,
+                :siprec,
+                :streams,
+                :user_defined_messages,
+                :user_defined_message_subscriptions
 
     def initialize(config)
       @config = config
@@ -5577,8 +5584,10 @@ module OctridevTwilio
   class SipDomainsNamespace
     include SdkRawResponses
 
-    attr_reader :auth_calls_credential_list_mappings, :auth_calls_ip_access_control_list_mappings,
-                :auth_registrations_credential_list_mappings, :credential_list_mappings,
+    attr_reader :auth_calls_credential_list_mappings,
+                :auth_calls_ip_access_control_list_mappings,
+                :auth_registrations_credential_list_mappings,
+                :credential_list_mappings,
                 :ip_access_control_list_mappings
 
     def initialize(config)
@@ -7088,11 +7097,30 @@ module OctridevTwilio
   end
 
   class Twilio
-    attr_reader :accounts, :addresses, :applications, :authorized_connect_apps,
-                :available_phone_numbers, :balance, :calls, :conferences, :connect_apps,
-                :incoming_phone_numbers, :keys, :messages, :queues, :signing_keys, :notifications,
-                :outgoing_caller_ids, :validation_requests, :recordings, :short_codes, :sip, :tokens,
-                :transcriptions, :usage_records, :usage_triggers
+    attr_reader :accounts,
+                :addresses,
+                :applications,
+                :authorized_connect_apps,
+                :available_phone_numbers,
+                :balance,
+                :calls,
+                :conferences,
+                :connect_apps,
+                :incoming_phone_numbers,
+                :keys,
+                :messages,
+                :queues,
+                :signing_keys,
+                :notifications,
+                :outgoing_caller_ids,
+                :validation_requests,
+                :recordings,
+                :short_codes,
+                :sip,
+                :tokens,
+                :transcriptions,
+                :usage_records,
+                :usage_triggers
 
     SUB_NAMESPACES = {
       accounts: AccountsNamespace,

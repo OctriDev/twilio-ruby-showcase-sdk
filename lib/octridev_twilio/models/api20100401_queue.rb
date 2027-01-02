@@ -17,8 +17,7 @@ module OctridevTwilio
       max_size: 'max_size'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[date_updated friendly_name uri account_sid sid date_created].freeze
 
     # @return [String] The date and time in GMT that this resource was last

@@ -199,7 +199,7 @@ module OctridevTwilio
       module CreateCallsPaymentsConfirmation
         TRUE = 'true'
         FALSE = 'false'
-        VALUES = ['true', 'false'].freeze
+        VALUES = %w[true false].freeze
         def self.from_value(value)
           value
         end

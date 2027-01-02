@@ -142,7 +142,7 @@ module OctridevTwilio
   module MessageEnumAddressRetention
     RETAIN = 'retain'
     OBFUSCATE = 'obfuscate'
-    VALUES = ['retain', 'obfuscate'].freeze
+    VALUES = %w[retain obfuscate].freeze
     def self.from_value(value)
       value
     end
@@ -151,7 +151,7 @@ module OctridevTwilio
   module MessageEnumContentRetention
     RETAIN = 'retain'
     DISCARD = 'discard'
-    VALUES = ['retain', 'discard'].freeze
+    VALUES = %w[retain discard].freeze
     def self.from_value(value)
       value
     end
@@ -162,7 +162,7 @@ module OctridevTwilio
     OUTBOUND_API = 'outbound-api'
     OUTBOUND_CALL = 'outbound-call'
     OUTBOUND_REPLY = 'outbound-reply'
-    VALUES = ['inbound', 'outbound-api', 'outbound-call', 'outbound-reply'].freeze
+    VALUES = %w[inbound outbound-api outbound-call outbound-reply].freeze
     def self.from_value(value)
       value
     end
@@ -171,7 +171,7 @@ module OctridevTwilio
   module MessageEnumRiskCheck
     ENABLE = 'enable'
     DISABLE = 'disable'
-    VALUES = ['enable', 'disable'].freeze
+    VALUES = %w[enable disable].freeze
     def self.from_value(value)
       value
     end
@@ -199,9 +199,9 @@ module OctridevTwilio
     READ = 'read'
     PARTIALLY_DELIVERED = 'partially_delivered'
     CANCELED = 'canceled'
-    VALUES = [
-      'queued', 'sending', 'sent', 'failed', 'delivered', 'undelivered', 'receiving', 'received',
-      'accepted', 'scheduled', 'read', 'partially_delivered', 'canceled'
+    VALUES = %w[
+      queued sending sent failed delivered undelivered receiving received
+      accepted scheduled read partially_delivered canceled
     ].freeze
     def self.from_value(value)
       value

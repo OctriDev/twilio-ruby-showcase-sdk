@@ -130,10 +130,11 @@ module OctridevTwilio
             fax_enabled: fax_enabled
           ).merge(
             query_of_list_available_phone_numbers_voip_from_page_size(
-            page_size: page_size,
-            page: page,
-            page_token: page_token
-          )),
+              page_size: page_size,
+              page: page,
+              page_token: page_token
+            )
+          ),
           return_type: ::OctridevTwilio::Methods::AvailablePhoneNumbers::ListAvailablePhoneNumbersVoipResponse,
           decoder: :json,
           operation_id: 'list_available_phone_numbers_voip',

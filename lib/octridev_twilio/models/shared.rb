@@ -15,8 +15,7 @@ module OctridevTwilio
       uri: 'uri'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[account_sid content_type date_created date_updated parent_sid sid uri].freeze
 
     # @return [String] The SID of the Account associated with this Media resource.

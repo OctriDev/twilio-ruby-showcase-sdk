@@ -112,7 +112,7 @@ module OctridevTwilio
     CONNECTED = 'connected'
     COMPLETE = 'complete'
     FAILED = 'failed'
-    VALUES = ['queued', 'connecting', 'ringing', 'connected', 'complete', 'failed'].freeze
+    VALUES = %w[queued connecting ringing connected complete failed].freeze
     def self.from_value(value)
       value
     end

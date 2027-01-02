@@ -12,8 +12,7 @@ module OctridevTwilio
       urls: 'urls'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :credential, :username, :url, :urls

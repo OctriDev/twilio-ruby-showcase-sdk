@@ -14,8 +14,7 @@ module OctridevTwilio
       queue_sid: 'queue_sid'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[call_sid date_enqueued uri queue_sid].freeze
 
     # @return [String] The SID of the Call the Member resource is associated with.

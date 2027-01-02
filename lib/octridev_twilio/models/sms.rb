@@ -10,7 +10,7 @@ module OctridevTwilio
     RECEIVED = 'received'
     NOT_RECEIVED = 'not-received'
     DELAYED = 'delayed'
-    VALUES = ['confirmed', 'unconfirmed', 'received', 'not-received', 'delayed'].freeze
+    VALUES = %w[confirmed unconfirmed received not-received delayed].freeze
     def self.from_value(value)
       value
     end

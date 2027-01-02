@@ -12,8 +12,7 @@ module OctridevTwilio
           idempotency_key: 'IdempotencyKey'
         }.freeze
         REQUIRED_FIELDS = %i[content].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The User Defined Message in the form of URL-encoded JSON

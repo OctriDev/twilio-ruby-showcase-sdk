@@ -8,6 +8,7 @@ module OctridevTwilio
     module AvailablePhoneNumbers
       class ListAvailablePhoneNumbersResponse
         include ::Enumerable
+
         FIELDS = {
           countries: 'countries',
           uri: 'uri'
@@ -47,6 +48,7 @@ module OctridevTwilio
 
       class ListAvailablePhoneNumbersLocalResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -68,8 +70,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :available_phone_numbers
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :available_phone_numbers
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -96,6 +105,7 @@ module OctridevTwilio
 
       class ListAvailablePhoneNumbersMachineToMachineResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -117,8 +127,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :available_phone_numbers
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :available_phone_numbers
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -145,6 +162,7 @@ module OctridevTwilio
 
       class ListAvailablePhoneNumbersMobileResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -166,8 +184,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :available_phone_numbers
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :available_phone_numbers
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -194,6 +219,7 @@ module OctridevTwilio
 
       class ListAvailablePhoneNumbersNationalResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -215,8 +241,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :available_phone_numbers
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :available_phone_numbers
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -243,6 +276,7 @@ module OctridevTwilio
 
       class ListAvailablePhoneNumbersSharedCostResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -264,8 +298,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :available_phone_numbers
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :available_phone_numbers
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -292,6 +333,7 @@ module OctridevTwilio
 
       class ListAvailablePhoneNumbersTollFreeResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -313,8 +355,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :available_phone_numbers
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :available_phone_numbers
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -341,6 +390,7 @@ module OctridevTwilio
 
       class ListAvailablePhoneNumbersVoipResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -362,8 +412,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :available_phone_numbers
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :available_phone_numbers
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)

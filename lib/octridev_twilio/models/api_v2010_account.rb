@@ -10,8 +10,7 @@ module OctridevTwilio
       time: 'time'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The SID of the verification attempt.
@@ -89,8 +88,7 @@ module OctridevTwilio
       caller_id_sid: 'caller_id_sid'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[phone_number verification_sid status caller_id_sid].freeze
 
     # @return [String] The phone number being verified in E.164 format.

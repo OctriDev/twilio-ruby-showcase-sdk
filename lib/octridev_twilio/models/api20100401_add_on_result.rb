@@ -85,8 +85,8 @@ module OctridevTwilio
     INIT = 'init'
     PROCESSING = 'processing'
     QUEUED = 'queued'
-    VALUES = [
-      'canceled', 'completed', 'deleted', 'failed', 'in-progress', 'init', 'processing', 'queued'
+    VALUES = %w[
+      canceled completed deleted failed in-progress init processing queued
     ].freeze
     def self.from_value(value)
       value

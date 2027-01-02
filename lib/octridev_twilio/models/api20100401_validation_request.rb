@@ -13,8 +13,7 @@ module OctridevTwilio
       validation_code: 'validation_code'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[account_sid call_sid friendly_name phone_number validation_code].freeze
 
     # @return [String] The SID of the Account responsible for the Caller ID.

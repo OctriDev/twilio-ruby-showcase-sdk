@@ -8,6 +8,7 @@ module OctridevTwilio
     module AddressesDependentPhoneNumbers
       class ListAddressesDependentPhoneNumbersResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -27,8 +28,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :dependent_phone_numbers
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :dependent_phone_numbers
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -138,18 +146,19 @@ module OctridevTwilio
             '/DependentPhoneNumbers.json'
           ].join
           page = list_addresses_dependent_phone_numbers(
-              config: config,
-              account_sid: account_sid,
-              address_sid: address_sid,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            address_sid: address_sid,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             (SdkClient.page_value(page, :dependent_phone_numbers) || []).each { |item| y << item }
             next_url = SdkClient.page_value(page, :next_page_uri)
             break if next_url.nil?
+
             address = SdkClient.resolve_link(
               address,
               next_url,
@@ -186,20 +195,21 @@ module OctridevTwilio
             '/DependentPhoneNumbers.json'
           ].join
           page = list_addresses_dependent_phone_numbers(
-              config: config,
-              account_sid: account_sid,
-              address_sid: address_sid,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            address_sid: address_sid,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             items = SdkClient.page_value(page, :dependent_phone_numbers) || []
             next_url = SdkClient.page_value(page, :next_page_uri)
             has_more = !next_url.nil?
             y << ListAddressesDependentPhoneNumbersPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             address = SdkClient.resolve_link(
               address,
               next_url,

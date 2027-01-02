@@ -13,8 +13,7 @@ module OctridevTwilio
       sid: 'sid'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[account_sid date_created date_updated friendly_name sid].freeze
 
     # @return [String] The SID of the Account that created the

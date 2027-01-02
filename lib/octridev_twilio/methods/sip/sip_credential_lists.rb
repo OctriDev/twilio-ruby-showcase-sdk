@@ -8,6 +8,7 @@ module OctridevTwilio
     module SipCredentialLists
       class ListSipCredentialListsResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -27,8 +28,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :credential_lists
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :credential_lists
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -58,8 +66,7 @@ module OctridevTwilio
           friendly_name: 'FriendlyName'
         }.freeze
         REQUIRED_FIELDS = %i[friendly_name].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] A human readable descriptive text that describes the
@@ -89,8 +96,7 @@ module OctridevTwilio
           friendly_name: 'FriendlyName'
         }.freeze
         REQUIRED_FIELDS = %i[friendly_name].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] A human readable descriptive text for a CredentialList, up
@@ -193,17 +199,18 @@ module OctridevTwilio
             '/SIP/CredentialLists.json'
           ].join
           page = list_sip_credential_lists(
-              config: config,
-              account_sid: account_sid,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             (SdkClient.page_value(page, :credential_lists) || []).each { |item| y << item }
             next_url = SdkClient.page_value(page, :next_page_uri)
             break if next_url.nil?
+
             address = SdkClient.resolve_link(address, next_url, 'list_sip_credential_lists', config: config)
             page = SdkClient.request(
               'GET',
@@ -232,19 +239,20 @@ module OctridevTwilio
             '/SIP/CredentialLists.json'
           ].join
           page = list_sip_credential_lists(
-              config: config,
-              account_sid: account_sid,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             items = SdkClient.page_value(page, :credential_lists) || []
             next_url = SdkClient.page_value(page, :next_page_uri)
             has_more = !next_url.nil?
             y << ListSipCredentialListsPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             address = SdkClient.resolve_link(address, next_url, 'list_sip_credential_lists', config: config)
             page = SdkClient.request(
               'GET',

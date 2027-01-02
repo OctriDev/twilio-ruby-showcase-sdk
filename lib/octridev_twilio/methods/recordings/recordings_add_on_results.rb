@@ -8,6 +8,7 @@ module OctridevTwilio
     module RecordingsAddOnResults
       class ListRecordingsAddOnResultsResponse
         include ::Enumerable
+
         FIELDS = {
           end_: 'end',
           first_page_uri: 'first_page_uri',
@@ -27,8 +28,15 @@ module OctridevTwilio
         }.freeze
         NULLABLE_FIELDS = %i[next_page_uri previous_page_uri].freeze
 
-        attr_reader :end_, :first_page_uri, :next_page_uri, :page, :page_size, :previous_page_uri,
-                    :start, :uri, :add_on_results
+        attr_reader :end_,
+                    :first_page_uri,
+                    :next_page_uri,
+                    :page,
+                    :page_size,
+                    :previous_page_uri,
+                    :start,
+                    :uri,
+                    :add_on_results
 
         def initialize(**attributes)
           SdkModel.assign(self, attributes)
@@ -235,18 +243,19 @@ module OctridevTwilio
             '/AddOnResults.json'
           ].join
           page = list_recordings_add_on_results(
-              config: config,
-              account_sid: account_sid,
-              reference_sid: reference_sid,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            reference_sid: reference_sid,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             (SdkClient.page_value(page, :add_on_results) || []).each { |item| y << item }
             next_url = SdkClient.page_value(page, :next_page_uri)
             break if next_url.nil?
+
             address = SdkClient.resolve_link(address, next_url, 'list_recordings_add_on_results', config: config)
             page = SdkClient.request(
               'GET',
@@ -278,20 +287,21 @@ module OctridevTwilio
             '/AddOnResults.json'
           ].join
           page = list_recordings_add_on_results(
-              config: config,
-              account_sid: account_sid,
-              reference_sid: reference_sid,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            reference_sid: reference_sid,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             items = SdkClient.page_value(page, :add_on_results) || []
             next_url = SdkClient.page_value(page, :next_page_uri)
             has_more = !next_url.nil?
             y << ListRecordingsAddOnResultsPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             address = SdkClient.resolve_link(address, next_url, 'list_recordings_add_on_results', config: config)
             page = SdkClient.request(
               'GET',

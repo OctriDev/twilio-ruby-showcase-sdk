@@ -170,7 +170,7 @@ module OctridevTwilio
   module ApiV2010AccountAddressDependentPhoneNumberSmsFallbackMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end
@@ -179,7 +179,7 @@ module OctridevTwilio
   module ApiV2010AccountAddressDependentPhoneNumberSmsMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end
@@ -188,7 +188,7 @@ module OctridevTwilio
   module ApiV2010AccountAddressDependentPhoneNumberStatusCallbackMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end
@@ -197,7 +197,7 @@ module OctridevTwilio
   module ApiV2010AccountAddressDependentPhoneNumberVoiceFallbackMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end
@@ -206,7 +206,7 @@ module OctridevTwilio
   module ApiV2010AccountAddressDependentPhoneNumberVoiceMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end
@@ -217,7 +217,7 @@ module OctridevTwilio
     ANY = 'any'
     LOCAL = 'local'
     FOREIGN = 'foreign'
-    VALUES = ['none', 'any', 'local', 'foreign'].freeze
+    VALUES = %w[none any local foreign].freeze
     def self.from_value(value)
       value
     end
@@ -226,7 +226,7 @@ module OctridevTwilio
   module DependentPhoneNumberEnumEmergencyStatus
     ACTIVE = 'Active'
     INACTIVE = 'Inactive'
-    VALUES = ['Active', 'Inactive'].freeze
+    VALUES = %w[Active Inactive].freeze
     def self.from_value(value)
       value
     end

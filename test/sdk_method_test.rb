@@ -91,7 +91,10 @@ class SdkMethodTest < Minitest::Test
     config = OctridevTwilio::ClientConfig.new
     config.base_url = base_url
     config.auth = OctridevTwilio::ClientAuthConfig.new
-    config.auth.account_sid_auth_token = OctridevTwilio::BasicCredentials.new(username: 'behavior-user', password: 'behavior-password')
+    config.auth.account_sid_auth_token = OctridevTwilio::BasicCredentials.new(
+      username: 'behavior-user',
+      password: 'behavior-password'
+    )
     OctridevTwilio::SdkConfig.configure(config)
     refute_empty CASES
     CASES.each do |test_case|

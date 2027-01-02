@@ -13,8 +13,7 @@ module OctridevTwilio
       uri: 'uri'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[account_sid call_sid sid date_created uri].freeze
 
     # @return [String] The SID of the Account that subscribed to the User Defined

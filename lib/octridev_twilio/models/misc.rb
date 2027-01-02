@@ -9,7 +9,7 @@ module OctridevTwilio
     RINGING = 'ringing'
     ANSWERED = 'answered'
     COMPLETED = 'completed'
-    VALUES = ['initiated', 'ringing', 'answered', 'completed'].freeze
+    VALUES = %w[initiated ringing answered completed].freeze
     def self.from_value(value)
       value
     end

@@ -9,7 +9,7 @@ module OctridevTwilio
     OUTBOUND_API = 'outbound-api'
     OUTBOUND_CALL = 'outbound-call'
     OUTBOUND_REPLY = 'outbound-reply'
-    VALUES = ['inbound', 'outbound-api', 'outbound-call', 'outbound-reply'].freeze
+    VALUES = %w[inbound outbound-api outbound-call outbound-reply].freeze
     def self.from_value(value)
       value
     end
@@ -29,9 +29,9 @@ module OctridevTwilio
     READ = 'read'
     PARTIALLY_DELIVERED = 'partially_delivered'
     CANCELED = 'canceled'
-    VALUES = [
-      'queued', 'sending', 'sent', 'failed', 'delivered', 'undelivered', 'receiving', 'received',
-      'accepted', 'scheduled', 'read', 'partially_delivered', 'canceled'
+    VALUES = %w[
+      queued sending sent failed delivered undelivered receiving received
+      accepted scheduled read partially_delivered canceled
     ].freeze
     def self.from_value(value)
       value

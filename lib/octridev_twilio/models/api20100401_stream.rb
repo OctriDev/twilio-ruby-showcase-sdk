@@ -61,7 +61,7 @@ module OctridevTwilio
   module StreamEnumStatus
     IN_PROGRESS = 'in-progress'
     STOPPED = 'stopped'
-    VALUES = ['in-progress', 'stopped'].freeze
+    VALUES = %w[in-progress stopped].freeze
     def self.from_value(value)
       value
     end
@@ -71,7 +71,7 @@ module OctridevTwilio
     INBOUND_TRACK = 'inbound_track'
     OUTBOUND_TRACK = 'outbound_track'
     BOTH_TRACKS = 'both_tracks'
-    VALUES = ['inbound_track', 'outbound_track', 'both_tracks'].freeze
+    VALUES = %w[inbound_track outbound_track both_tracks].freeze
     def self.from_value(value)
       value
     end

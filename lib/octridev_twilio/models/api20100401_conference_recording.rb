@@ -116,9 +116,9 @@ module OctridevTwilio
     RECORD_VERB = 'RecordVerb'
     START_CALL_RECORDING_API = 'StartCallRecordingAPI'
     START_CONFERENCE_RECORDING_API = 'StartConferenceRecordingAPI'
-    VALUES = [
-      'DialVerb', 'Conference', 'OutboundAPI', 'Trunking', 'RecordVerb', 'StartCallRecordingAPI',
-      'StartConferenceRecordingAPI'
+    VALUES = %w[
+      DialVerb Conference OutboundAPI Trunking RecordVerb StartCallRecordingAPI
+      StartConferenceRecordingAPI
     ].freeze
     def self.from_value(value)
       value
@@ -132,7 +132,7 @@ module OctridevTwilio
     PROCESSING = 'processing'
     COMPLETED = 'completed'
     ABSENT = 'absent'
-    VALUES = ['in-progress', 'paused', 'stopped', 'processing', 'completed', 'absent'].freeze
+    VALUES = %w[in-progress paused stopped processing completed absent].freeze
     def self.from_value(value)
       value
     end

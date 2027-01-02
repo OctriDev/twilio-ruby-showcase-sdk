@@ -345,22 +345,23 @@ module OctridevTwilio
             '/Messages.json'
           ].join
           page = list_messages(
-              config: config,
-              account_sid: account_sid,
-              to: to,
-              from: from,
-              date_sent: date_sent,
-              date_sent2: date_sent2,
-              date_sent3: date_sent3,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            to: to,
+            from: from,
+            date_sent: date_sent,
+            date_sent2: date_sent2,
+            date_sent3: date_sent3,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             (SdkClient.page_value(page, :messages) || []).each { |item| y << item }
             next_url = SdkClient.page_value(page, :next_page_uri)
             break if next_url.nil?
+
             address = SdkClient.resolve_link(address, next_url, 'list_messages', config: config)
             page = SdkClient.request(
               'GET',
@@ -394,24 +395,25 @@ module OctridevTwilio
             '/Messages.json'
           ].join
           page = list_messages(
-              config: config,
-              account_sid: account_sid,
-              to: to,
-              from: from,
-              date_sent: date_sent,
-              date_sent2: date_sent2,
-              date_sent3: date_sent3,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            to: to,
+            from: from,
+            date_sent: date_sent,
+            date_sent2: date_sent2,
+            date_sent3: date_sent3,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             items = SdkClient.page_value(page, :messages) || []
             next_url = SdkClient.page_value(page, :next_page_uri)
             has_more = !next_url.nil?
             y << ListMessagesPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             address = SdkClient.resolve_link(address, next_url, 'list_messages', config: config)
             page = SdkClient.request(
               'GET',

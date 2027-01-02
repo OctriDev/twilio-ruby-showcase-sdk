@@ -9,7 +9,7 @@ module OctridevTwilio
       module UpdateConferencesParticipantsAnnounceMethod
         GET = 'GET'
         POST = 'POST'
-        VALUES = ['GET', 'POST'].freeze
+        VALUES = %w[GET POST].freeze
         def self.from_value(value)
           value
         end
@@ -18,7 +18,7 @@ module OctridevTwilio
       module CreateConferencesParticipantsRecordingStatusCallbackMethod
         GET = 'GET'
         POST = 'POST'
-        VALUES = ['GET', 'POST'].freeze
+        VALUES = %w[GET POST].freeze
         def self.from_value(value)
           value
         end
@@ -27,7 +27,7 @@ module OctridevTwilio
       module UpdateConferencesParticipantsWaitMethod
         GET = 'GET'
         POST = 'POST'
-        VALUES = ['GET', 'POST'].freeze
+        VALUES = %w[GET POST].freeze
         def self.from_value(value)
           value
         end

@@ -10,8 +10,7 @@ module OctridevTwilio
       response: 'response'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[request response].freeze
 
     # @return [Object] Contains a dictionary representing the request of the call.

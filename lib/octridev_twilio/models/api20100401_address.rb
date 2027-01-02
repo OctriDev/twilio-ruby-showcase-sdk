@@ -24,8 +24,7 @@ module OctridevTwilio
       street_secondary: 'street_secondary'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[
       account_sid city customer_name date_created date_updated friendly_name iso_country postal_code
       region sid street uri emergency_enabled validated verified street_secondary

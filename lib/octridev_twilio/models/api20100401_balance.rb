@@ -11,8 +11,7 @@ module OctridevTwilio
       currency: 'currency'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[account_sid balance currency].freeze
 
     # @return [String] The unique SID identifier of the Account.

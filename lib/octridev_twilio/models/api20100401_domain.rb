@@ -134,7 +134,7 @@ module OctridevTwilio
   module ApiV2010AccountSipSipDomainVoiceFallbackMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end
@@ -143,7 +143,7 @@ module OctridevTwilio
   module ApiV2010AccountSipSipDomainVoiceMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end
@@ -152,7 +152,7 @@ module OctridevTwilio
   module ApiV2010AccountSipSipDomainVoiceStatusCallbackMethod
     GET = 'GET'
     POST = 'POST'
-    VALUES = ['GET', 'POST'].freeze
+    VALUES = %w[GET POST].freeze
     def self.from_value(value)
       value
     end

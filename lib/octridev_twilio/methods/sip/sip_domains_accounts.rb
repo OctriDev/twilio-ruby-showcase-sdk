@@ -80,17 +80,18 @@ module OctridevTwilio
             '/SIP/Domains.json'
           ].join
           page = list_sip_domains(
-              config: config,
-              account_sid: account_sid,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             (SdkClient.page_value(page, :domains) || []).each { |item| y << item }
             next_url = SdkClient.page_value(page, :next_page_uri)
             break if next_url.nil?
+
             address = SdkClient.resolve_link(address, next_url, 'list_sip_domains', config: config)
             page = SdkClient.request(
               'GET',
@@ -119,19 +120,20 @@ module OctridevTwilio
             '/SIP/Domains.json'
           ].join
           page = list_sip_domains(
-              config: config,
-              account_sid: account_sid,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             items = SdkClient.page_value(page, :domains) || []
             next_url = SdkClient.page_value(page, :next_page_uri)
             has_more = !next_url.nil?
             y << ListSipDomainsPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             address = SdkClient.resolve_link(address, next_url, 'list_sip_domains', config: config)
             page = SdkClient.request(
               'GET',

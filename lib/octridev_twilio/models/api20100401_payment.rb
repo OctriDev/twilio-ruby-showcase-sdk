@@ -14,8 +14,7 @@ module OctridevTwilio
       uri: 'uri'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[account_sid call_sid sid date_created date_updated uri].freeze
 
     # @return [String] The SID of the Account that created the Payments resource.
@@ -57,7 +56,7 @@ module OctridevTwilio
     CONSUMER_CHECKING = 'consumer-checking'
     CONSUMER_SAVINGS = 'consumer-savings'
     COMMERCIAL_CHECKING = 'commercial-checking'
-    VALUES = ['consumer-checking', 'consumer-savings', 'commercial-checking'].freeze
+    VALUES = %w[consumer-checking consumer-savings commercial-checking].freeze
     def self.from_value(value)
       value
     end
@@ -74,10 +73,10 @@ module OctridevTwilio
     EXPIRATION_DATE_MATCHER = 'expiration-date-matcher'
     SECURITY_CODE_MATCHER = 'security-code-matcher'
     POSTAL_CODE_MATCHER = 'postal-code-matcher'
-    VALUES = [
-      'payment-card-number', 'expiration-date', 'security-code', 'postal-code', 'bank-routing-number',
-      'bank-account-number', 'payment-card-number-matcher', 'expiration-date-matcher',
-      'security-code-matcher', 'postal-code-matcher'
+    VALUES = %w[
+      payment-card-number expiration-date security-code postal-code bank-routing-number
+      bank-account-number payment-card-number-matcher expiration-date-matcher
+      security-code-matcher postal-code-matcher
     ].freeze
     def self.from_value(value)
       value
@@ -87,7 +86,7 @@ module OctridevTwilio
   module PaymentsEnumPaymentMethod
     CREDIT_CARD = 'credit-card'
     ACH_DEBIT = 'ach-debit'
-    VALUES = ['credit-card', 'ach-debit'].freeze
+    VALUES = %w[credit-card ach-debit].freeze
     def self.from_value(value)
       value
     end
@@ -96,7 +95,7 @@ module OctridevTwilio
   module PaymentsEnumStatus
     COMPLETE = 'complete'
     CANCEL = 'cancel'
-    VALUES = ['complete', 'cancel'].freeze
+    VALUES = %w[complete cancel].freeze
     def self.from_value(value)
       value
     end
@@ -106,7 +105,7 @@ module OctridevTwilio
     ONE_TIME = 'one-time'
     REUSABLE = 'reusable'
     PAYMENT_METHOD = 'payment-method'
-    VALUES = ['one-time', 'reusable', 'payment-method'].freeze
+    VALUES = %w[one-time reusable payment-method].freeze
     def self.from_value(value)
       value
     end

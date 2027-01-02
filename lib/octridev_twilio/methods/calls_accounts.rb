@@ -456,27 +456,28 @@ module OctridevTwilio
             '/Calls.json'
           ].join
           page = list_calls(
-              config: config,
-              account_sid: account_sid,
-              to: to,
-              from: from,
-              parent_call_sid: parent_call_sid,
-              status: status,
-              start_time: start_time,
-              start_time2: start_time2,
-              start_time3: start_time3,
-              end_time: end_time,
-              end_time2: end_time2,
-              end_time3: end_time3,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            to: to,
+            from: from,
+            parent_call_sid: parent_call_sid,
+            status: status,
+            start_time: start_time,
+            start_time2: start_time2,
+            start_time3: start_time3,
+            end_time: end_time,
+            end_time2: end_time2,
+            end_time3: end_time3,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             (SdkClient.page_value(page, :calls) || []).each { |item| y << item }
             next_url = SdkClient.page_value(page, :next_page_uri)
             break if next_url.nil?
+
             address = SdkClient.resolve_link(address, next_url, 'list_calls', config: config)
             page = SdkClient.request(
               'GET',
@@ -515,29 +516,30 @@ module OctridevTwilio
             '/Calls.json'
           ].join
           page = list_calls(
-              config: config,
-              account_sid: account_sid,
-              to: to,
-              from: from,
-              parent_call_sid: parent_call_sid,
-              status: status,
-              start_time: start_time,
-              start_time2: start_time2,
-              start_time3: start_time3,
-              end_time: end_time,
-              end_time2: end_time2,
-              end_time3: end_time3,
-              page_size: page_size,
-              page: page,
-              page_token: page_token,
-              request_options: request_options
-            )
+            config: config,
+            account_sid: account_sid,
+            to: to,
+            from: from,
+            parent_call_sid: parent_call_sid,
+            status: status,
+            start_time: start_time,
+            start_time2: start_time2,
+            start_time3: start_time3,
+            end_time: end_time,
+            end_time2: end_time2,
+            end_time3: end_time3,
+            page_size: page_size,
+            page: page,
+            page_token: page_token,
+            request_options: request_options
+          )
           loop do
             items = SdkClient.page_value(page, :calls) || []
             next_url = SdkClient.page_value(page, :next_page_uri)
             has_more = !next_url.nil?
             y << ListCallsPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             address = SdkClient.resolve_link(address, next_url, 'list_calls', config: config)
             page = SdkClient.request(
               'GET',
